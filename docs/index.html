@@ -27,7 +27,7 @@
     font-size: 16px;
     line-height: 1.6;
   }
-  main { max-width: 46rem; margin: 0 auto; padding: 4rem 1.25rem 5rem; }
+  main { max-width: 62rem; margin: 0 auto; padding: 4rem 1.25rem 5rem; }
   h1 { font-size: 2.75rem; font-weight: 700; line-height: 1.2; margin: 0; padding: 1.25rem 0 1rem; }
   h2 { font-size: 1.75rem; font-weight: 600; line-height: 1.2; margin: 2rem 0 1rem; }
   .cap { font-size: 0.875rem; color: var(--cap); }
@@ -38,33 +38,60 @@
     padding: 1rem;
     margin-top: 1.5rem;
   }
+
+  /* Tarjetas con vista previa */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: 1rem;
+  }
   .card {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
+    flex-direction: column;
     border: 1px solid var(--border);
     border-radius: 0.5rem;
-    padding: 1rem;
-    margin-bottom: 0.75rem;
-  }
-  .name { font-weight: 600; }
-  .btn {
-    flex: none;
-    color: var(--ink);
+    overflow: hidden;
+    color: inherit;
     text-decoration: none;
-    border: 1px solid var(--border);
-    border-radius: 0.5rem;
-    padding: 0.25rem 0.75rem;
-    line-height: 1.6;
+    background: var(--bg);
+    transition: border-color .15s, box-shadow .15s, transform .15s;
   }
-  .btn:hover { color: var(--accent); border-color: var(--accent); }
-  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .card:hover, .card:focus-visible {
+    border-color: var(--accent);
+    box-shadow: 0 4px 14px rgba(49, 51, 63, 0.12);
+    transform: translateY(-2px);
+  }
+  .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .thumb {
+    aspect-ratio: 16 / 10;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .thumb.stat {
+    flex-direction: column;
+    background: var(--info-bg);
+    color: var(--info-ink);
+    text-align: center;
+    padding: 1rem;
+  }
+  .stat .big { font-size: 3rem; font-weight: 700; line-height: 1.1; }
+  .stat .lbl { font-size: 0.9rem; max-width: 14rem; }
+
+  .body { padding: 1rem; display: flex; flex-direction: column; gap: 0.25rem; flex: 1; }
+  .name { font-weight: 600; }
+  .key { font-size: 0.9rem; margin-top: 0.5rem; }
+  .go { margin-top: auto; padding-top: 0.75rem; color: var(--accent); font-weight: 600; }
+
   footer { margin-top: 2rem; }
   footer a { color: var(--accent); }
   @media (max-width: 480px) {
     h1 { font-size: 2rem; }
-    .card { flex-direction: column; align-items: flex-start; }
   }
 </style>
 </head>
@@ -72,37 +99,82 @@
 <main>
   <h1>Predicción de churn en Telco</h1>
   <div class="cap">Regresión logística entrenada con el dataset IBM Telco. Muestra asociaciones, no causas.</div>
-  <div class="info">Cada reporte es un notebook ya ejecutado, con su código y sus gráficas. Haz clic en “Ver reporte” para abrirlo.</div>
+  <div class="info">Cada reporte es un notebook ya ejecutado, con su código y sus gráficas. Haz clic en una tarjeta para abrirlo.</div>
 
   <h2>Reportes</h2>
-    <div class="card">
-      <div><div class="name">01 Business &amp; Data Understanding</div><div class="cap">El problema y los datos de IBM.</div></div>
-      <a class="btn" href="01_business_understanding.html">Ver reporte</a>
-    </div>
-    <div class="card">
-      <div><div class="name">02 Análisis exploratorio</div><div class="cap">Qué clientes cancelan más.</div></div>
-      <a class="btn" href="02_EDA.html">Ver reporte</a>
-    </div>
-    <div class="card">
-      <div><div class="name">03 Limpieza de datos</div><div class="cap">Corrección de TotalCharges y revisión de rangos.</div></div>
-      <a class="btn" href="03_limpieza.html">Ver reporte</a>
-    </div>
-    <div class="card">
-      <div><div class="name">04 Preprocesamiento</div><div class="cap">Codificación y separación en train y test.</div></div>
-      <a class="btn" href="04_preprocesamiento.html">Ver reporte</a>
-    </div>
-    <div class="card">
-      <div><div class="name">05 Modelado</div><div class="cap">Comparación de modelos y umbral de decisión.</div></div>
-      <a class="btn" href="05_modelado.html">Ver reporte</a>
-    </div>
-    <div class="card">
-      <div><div class="name">06 Conclusiones y recomendaciones</div><div class="cap">Qué encontré y qué se puede hacer.</div></div>
-      <a class="btn" href="06_conclusiones.html">Ver reporte</a>
-    </div>
-    <div class="card">
-      <div><div class="name">07 Scoring y dashboard</div><div class="cap">Riesgo por cliente y resumen por decil.</div></div>
-      <a class="btn" href="07_scoring_dashboard.html">Ver reporte</a>
-    </div>
+  <div class="grid">
+
+    <a class="card" href="01_business_understanding.html">
+      <div class="thumb"><img src="previews/01.png" alt="Churn por tipo de contrato" loading="lazy"></div>
+      <div class="body">
+        <div class="name">01 Business &amp; Data Understanding</div>
+        <div class="cap">El problema y los datos de IBM.</div>
+        <div class="key">Cancela el 26.5% de los clientes (1,869 de 7,043).</div>
+        <div class="go">Ver reporte →</div>
+      </div>
+    </a>
+
+    <a class="card" href="02_EDA.html">
+      <div class="thumb"><img src="previews/02.png" alt="Churn por tipo de contrato e internet" loading="lazy"></div>
+      <div class="body">
+        <div class="name">02 Análisis exploratorio</div>
+        <div class="cap">Qué clientes cancelan más.</div>
+        <div class="key">Mes a mes con fibra óptica cancela el 54.6%.</div>
+        <div class="go">Ver reporte →</div>
+      </div>
+    </a>
+
+    <a class="card" href="03_limpieza.html">
+      <div class="thumb stat"><div class="big">11</div><div class="lbl">filas con TotalCharges en blanco, todas con tenure = 0</div></div>
+      <div class="body">
+        <div class="name">03 Limpieza de datos</div>
+        <div class="cap">Corrección de TotalCharges y revisión de rangos.</div>
+        <div class="key">Dataset limpio: 7,043 filas y 0 nulos.</div>
+        <div class="go">Ver reporte →</div>
+      </div>
+    </a>
+
+    <a class="card" href="04_preprocesamiento.html">
+      <div class="thumb stat"><div class="big">80 / 20</div><div class="lbl">train y test estratificados, con 26.5% de churn en ambos</div></div>
+      <div class="body">
+        <div class="name">04 Preprocesamiento</div>
+        <div class="cap">Codificación y separación en train y test.</div>
+        <div class="key">El escalado va dentro del pipeline para evitar fuga de datos.</div>
+        <div class="go">Ver reporte →</div>
+      </div>
+    </a>
+
+    <a class="card" href="05_modelado.html">
+      <div class="thumb"><img src="previews/05.png" alt="El umbral óptimo depende de qué se optimiza" loading="lazy"></div>
+      <div class="body">
+        <div class="name">05 Modelado</div>
+        <div class="cap">Comparación de modelos y umbral de decisión.</div>
+        <div class="key">Umbral de 0.36 con criterio de costos (el F1 máximo está en 0.58).</div>
+        <div class="go">Ver reporte →</div>
+      </div>
+    </a>
+
+    <a class="card" href="06_conclusiones.html">
+      <div class="thumb"><img src="previews/06.png" alt="Coeficientes del modelo final" loading="lazy"></div>
+      <div class="body">
+        <div class="name">06 Conclusiones y recomendaciones</div>
+        <div class="cap">Qué encontré y qué se puede hacer.</div>
+        <div class="key">Recall de 0.90 y precisión de 0.45 en test.</div>
+        <div class="go">Ver reporte →</div>
+      </div>
+    </a>
+
+    <a class="card" href="07_scoring_dashboard.html">
+      <div class="thumb stat"><div class="big">7,043</div><div class="lbl">clientes con probabilidad de churn y decil de riesgo</div></div>
+      <div class="body">
+        <div class="name">07 Scoring y dashboard</div>
+        <div class="cap">Riesgo por cliente y resumen por decil.</div>
+        <div class="key">El churn real baja del decil 1 al 10.</div>
+        <div class="go">Ver reporte →</div>
+      </div>
+    </a>
+
+  </div>
 
   <footer class="cap">Código, datos y modelo en el <a href="https://github.com/Jeru2003/telco-churn-prediction">repositorio de GitHub</a>.</footer>
 </main>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telco Churn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --ink: #31333f;
+    --cap: rgba(49, 51, 63, 0.6);
+    --border: rgba(49, 51, 63, 0.2);
+    --accent: #c0504d;
+    --info-bg: rgba(79, 129, 189, 0.12);
+    --info-ink: #1f3f66;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Source Sans 3", "Source Sans Pro", "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  main { max-width: 46rem; margin: 0 auto; padding: 4rem 1.25rem 5rem; }
+  h1 { font-size: 2.75rem; font-weight: 700; line-height: 1.2; margin: 0; padding: 1.25rem 0 1rem; }
+  h2 { font-size: 1.75rem; font-weight: 600; line-height: 1.2; margin: 2rem 0 1rem; }
+  .cap { font-size: 0.875rem; color: var(--cap); }
+  .info {
+    background: var(--info-bg);
+    color: var(--info-ink);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-top: 1.5rem;
+  }
+  .card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .name { font-weight: 600; }
+  .btn {
+    flex: none;
+    color: var(--ink);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    line-height: 1.6;
+  }
+  .btn:hover { color: var(--accent); border-color: var(--accent); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  footer { margin-top: 2rem; }
+  footer a { color: var(--accent); }
+  @media (max-width: 480px) {
+    h1 { font-size: 2rem; }
+    .card { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Predicción de churn en Telco</h1>
+  <div class="cap">Regresión logística entrenada con el dataset IBM Telco. Muestra asociaciones, no causas.</div>
+  <div class="info">Cada reporte es un notebook ya ejecutado, con su código y sus gráficas. Haz clic en “Ver reporte” para abrirlo.</div>
+
+  <h2>Reportes</h2>
+    <div class="card">
+      <div><div class="name">01 Business &amp; Data Understanding</div><div class="cap">El problema y los datos de IBM.</div></div>
+      <a class="btn" href="01_business_understanding.html">Ver reporte</a>
+    </div>
+    <div class="card">
+      <div><div class="name">02 Análisis exploratorio</div><div class="cap">Qué clientes cancelan más.</div></div>
+      <a class="btn" href="02_EDA.html">Ver reporte</a>
+    </div>
+    <div class="card">
+      <div><div class="name">03 Limpieza de datos</div><div class="cap">Corrección de TotalCharges y revisión de rangos.</div></div>
+      <a class="btn" href="03_limpieza.html">Ver reporte</a>
+    </div>
+    <div class="card">
+      <div><div class="name">04 Preprocesamiento</div><div class="cap">Codificación y separación en train y test.</div></div>
+      <a class="btn" href="04_preprocesamiento.html">Ver reporte</a>
+    </div>
+    <div class="card">
+      <div><div class="name">05 Modelado</div><div class="cap">Comparación de modelos y umbral de decisión.</div></div>
+      <a class="btn" href="05_modelado.html">Ver reporte</a>
+    </div>
+    <div class="card">
+      <div><div class="name">06 Conclusiones y recomendaciones</div><div class="cap">Qué encontré y qué se puede hacer.</div></div>
+      <a class="btn" href="06_conclusiones.html">Ver reporte</a>
+    </div>
+    <div class="card">
+      <div><div class="name">07 Scoring y dashboard</div><div class="cap">Riesgo por cliente y resumen por decil.</div></div>
+      <a class="btn" href="07_scoring_dashboard.html">Ver reporte</a>
+    </div>
+
+  <footer class="cap">Código, datos y modelo en el <a href="https://github.com/Jeru2003/telco-churn-prediction">repositorio de GitHub</a>.</footer>
+</main>
+</body>
+</html>

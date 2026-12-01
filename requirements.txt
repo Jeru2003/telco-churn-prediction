@@ -1,0 +1,15 @@
+# Versiones con las que se entrenó el modelo (models/versiones.txt). El .pkl debe cargarse con las mismas.
+scikit-learn==1.5.1
+pandas==2.2.2
+numpy==1.26.4
+
+scipy
+joblib
+matplotlib
+seaborn
+statsmodels
+xgboost
+jupyterlab
+streamlit
+# con numpy 1.x, las versiones nuevas de pyarrow (que usa streamlit) no importan
+pyarrow<22

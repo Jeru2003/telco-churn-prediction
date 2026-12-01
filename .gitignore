@@ -1,0 +1,6 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+# El dataset original no se sube (descárgalo de Kaggle); los pkl sí, para que corra la demo
+data/WA_Fn-UseC_-Telco-Customer-Churn.csv
